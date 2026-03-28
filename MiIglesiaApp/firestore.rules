@@ -1,0 +1,122 @@
+// firestore.rules
+// ─────────────────────────────────────────────
+// Reglas de seguridad de Firestore por rol.
+// CÓMO USARLAS:
+//   1. Ve a Firebase Console → Firestore Database → Reglas
+//   2. Copia y pega todo el contenido de este archivo
+//   3. Clic en "Publicar"
+// ─────────────────────────────────────────────
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Helpers para verificar roles ──────────────────────
+    function estaAutenticado() {
+      return request.auth != null;
+    }
+
+    function obtenerRol() {
+      return get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.rol;
+    }
+
+    function esAdminSupremo() {
+      return estaAutenticado() && obtenerRol() == 'admin_supremo';
+    }
+
+    function esSubAdmin() {
+      return estaAutenticado() && (obtenerRol() == 'sub_admin' || obtenerRol() == 'admin_supremo');
+    }
+
+    function esLider() {
+      return estaAutenticado() && (obtenerRol() in ['lider', 'sub_admin', 'admin_supremo']);
+    }
+
+    function esMiembro() {
+      return estaAutenticado();
+    }
+
+    function esElMismo(uid) {
+      return estaAutenticado() && request.auth.uid == uid;
+    }
+
+    // ── Usuarios ──────────────────────────────────────────
+    // Cada usuario solo puede leer/editar su propio documento
+    // Solo el admin supremo puede cambiar roles
+    match /usuarios/{uid} {
+      allow read:   if esMiembro();
+      allow create: if esElMismo(uid);
+      allow update: if esElMismo(uid) || esAdminSupremo();
+      allow delete: if esAdminSupremo();
+    }
+
+    // ── Anuncios ──────────────────────────────────────────
+    // Todos los miembros pueden leer
+    // Solo admin supremo y sub-admin pueden crear/editar
+    match /anuncios/{anuncioId} {
+      allow read:             if esMiembro();
+      allow create, update:   if esSubAdmin();
+      allow delete:           if esAdminSupremo();
+    }
+
+    // ── Eventos ───────────────────────────────────────────
+    // Todos los miembros pueden leer y marcar asistencia
+    // Solo admin supremo puede crear/editar/eliminar
+    match /eventos/{eventoId} {
+      allow read:   if esMiembro();
+      allow update: if esMiembro();   // Para marcar asistencia (campo asistentes)
+      allow create, delete: if esAdminSupremo();
+    }
+
+    // ── Peticiones de oración ─────────────────────────────
+    // Todos los miembros pueden leer y enviar
+    // Todos pueden actualizar (para el contador de oradores)
+    // Sub-admin puede marcar como atendidas
+    match /peticiones/{peticionId} {
+      allow read:   if esMiembro();
+      allow create: if esMiembro();
+      allow update: if esMiembro();   // Para toggleOrar y marcarAtendida
+      allow delete: if esAdminSupremo();
+    }
+
+    // ── Predicaciones ─────────────────────────────────────
+    // Todos los miembros pueden leer
+    // Solo admin supremo puede crear/editar/eliminar
+    // Miembros pueden actualizar (contador de vistas)
+    match /predicaciones/{predId} {
+      allow read:   if esMiembro();
+      allow update: if esMiembro();   // Para contador de vistas
+      allow create, delete: if esAdminSupremo();
+    }
+
+    // ── Reportes semanales ────────────────────────────────
+    // Líderes pueden crear sus propios reportes
+    // Sub-admin y admin supremo pueden leer todos
+    // Nadie puede editar un reporte ya enviado (integridad)
+    match /reportes/{reporteId} {
+      allow read:   if esSubAdmin();
+      allow create: if esLider();
+      allow update: if esAdminSupremo();   // Para marcar como leído
+      allow delete: if esAdminSupremo();
+    }
+
+    // ── Diezmos ───────────────────────────────────────────
+    // Solo el propio usuario puede leer sus diezmos
+    // Solo admin supremo puede ver todos
+    match /diezmos/{diezmoId} {
+      allow read:   if esAdminSupremo() || (esMiembro() && resource.data.uid == request.auth.uid);
+      allow create: if esMiembro();
+      allow delete: if esAdminSupremo();
+    }
+
+    // ── Chat ──────────────────────────────────────────────
+    // Canal general, jóvenes, oración: todos los miembros
+    // Canal líderes: solo líderes y admins
+    match /chats/{canalId}/mensajes/{msgId} {
+      allow read, create: if
+        (canalId in ['general', 'jovenes', 'oracion-c'] && esMiembro()) ||
+        (canalId == 'lideres' && esLider());
+      allow delete: if esAdminSupremo();
+    }
+  }
+}

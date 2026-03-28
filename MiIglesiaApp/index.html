@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Mi Iglesia App</title>
+  <meta name="theme-color" content="#1565C0">
+  <meta name="description" content="Conéctate con tu comunidad de fe">
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SPLASH — Se oculta automáticamente al cargar Firebase
+═══════════════════════════════════════════════════════════ -->
+<div id="splash">
+  <div class="splash-dove">🕊️</div>
+  <div class="splash-title">Mi Iglesia</div>
+  <div class="splash-sub">Conectados en Fe</div>
+  <div class="splash-bar"><div class="splash-fill"></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     APP SHELL
+═══════════════════════════════════════════════════════════ -->
+<div id="app">
+
+  <!-- ════════════════════ LOGIN ════════════════════ -->
+  <div class="screen active" id="screen-login">
+    <div class="auth-box">
+      <div class="login-logo">
+        <span class="login-dove">🕊️</span>
+        <div class="login-title">Mi Iglesia App</div>
+        <div class="login-sub">Conéctate con tu comunidad de fe</div>
+      </div>
+      <div class="login-card">
+        <!-- Login con redes sociales -->
+        <div class="social-auth">
+          <button class="btn-social" onclick="window._loginGoogle()">
+            <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            Google
+          </button>
+          <button class="btn-social" onclick="window._loginFacebook()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            Facebook
+          </button>
+          <button class="btn-social" onclick="window._loginApple()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+            Apple
+          </button>
+        </div>
+
+        <div class="auth-divider"><hr><span>o con email</span><hr></div>
+
+        <div class="inp-wrap">
+          <label class="inp-label">Correo electrónico</label>
+          <input class="inp" id="login-email" type="email" placeholder="tu@email.com" autocomplete="email"/>
+        </div>
+        <div class="inp-wrap">
+          <label class="inp-label">Contraseña</label>
+          <input class="inp" id="login-pass" type="password" placeholder="••••••••" autocomplete="current-password"/>
+        </div>
+
+        <div class="auth-err" id="login-err"></div>
+        <button class="btn-auth" id="btn-login" onclick="window._doLogin()">
+          Entrar a la Iglesia 🕊️
+        </button>
+      </div>
+      <div class="switch-auth">¿No tienes cuenta? <span onclick="window._irA('register')">Regístrate aquí</span></div>
+    </div>
+  </div>
+
+  <!-- ════════════════════ REGISTRO ════════════════════ -->
+  <div class="screen" id="screen-register">
+    <div class="auth-box">
+      <div class="login-logo">
+        <span class="login-dove">✝️</span>
+        <div class="login-title">Únete a la iglesia</div>
+        <div class="login-sub">Crea tu cuenta de miembro</div>
+      </div>
+      <div class="login-card">
+        <div class="inp-wrap">
+          <label class="inp-label">Nombre completo</label>
+          <input class="inp" id="reg-nombre" type="text" placeholder="Tu nombre completo"/>
+        </div>
+        <div class="inp-wrap">
+          <label class="inp-label">Correo electrónico</label>
+          <input class="inp" id="reg-email" type="email" placeholder="tu@email.com"/>
+        </div>
+        <div class="inp-wrap">
+          <label class="inp-label">Contraseña (mínimo 6 caracteres)</label>
+          <input class="inp" id="reg-pass" type="password" placeholder="••••••••"/>
+        </div>
+        <div class="inp-wrap">
+          <label class="inp-label">Confirmar contraseña</label>
+          <input class="inp" id="reg-pass2" type="password" placeholder="••••••••"/>
+        </div>
+        <div class="auth-err" id="reg-err"></div>
+        <button class="btn-auth" id="btn-register" onclick="window._doRegister()">
+          Registrarme ✝️
+        </button>
+      </div>
+      <div class="switch-auth">¿Ya tienes cuenta? <span onclick="window._irA('login')">Inicia sesión</span></div>
+    </div>
+  </div>
+
+  <!-- ════════════════════ HOME ════════════════════ -->
+  <div class="screen" id="screen-home">
+    <div class="top-header">
+      <div class="header-row">
+        <div class="header-logo">
+          <div class="logo-icon">🕊️</div>
+          <div>
+            <div class="logo-text">Mi Iglesia</div>
+            <div class="logo-sub">Hola, <span id="hdr-name">Hermano/a</span></div>
+          </div>
+        </div>
+        <button class="header-notif" onclick="window._abrirNotif()">
+          🔔<div class="notif-badge"></div>
+        </button>
+      </div>
+    </div>
+    <div class="screen-inner">
+      <!-- Versículo del día -->
+      <div class="verse-card">
+        <div class="verse-badge">📖 Versículo del día</div>
+        <div class="verse-text" id="verse-text"></div>
+        <div class="verse-ref"  id="verse-ref"></div>
+      </div>
+
+      <!-- Anuncios (se llena desde Firestore en home.js) -->
+      <div class="section-title">
+        📢 Anuncios
+        <span class="see-all" onclick="window._irA('eventos')">Ver todos</span>
+      </div>
+      <div id="anuncios-container">
+        <div class="loading-dots"><span></span><span></span><span></span></div>
+      </div>
+
+      <!-- Próximos eventos (scroll horizontal) -->
+      <div class="section-title">
+        📅 Próximos eventos
+        <span class="see-all" onclick="window._irA('eventos')">Ver todos</span>
+      </div>
+      <div class="events-scroll" id="home-eventos-scroll">
+        <div class="event-mini" onclick="window._irA('eventos')">
+          <div class="event-mini-top">
+            <div class="event-mini-day">📅</div>
+            <div class="event-mini-month">PRÓXIMO</div>
+          </div>
+          <div class="event-mini-body">
+            <div class="event-mini-name">Ver calendario</div>
+            <div class="event-mini-time">Todas las actividades</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Última predicación -->
+      <div class="section-title">🎧 Última predicación</div>
+      <div class="pred-card" onclick="window._irA('predicaciones')">
+        <div class="pred-thumb">🎙️</div>
+        <div class="pred-info">
+          <div class="pred-badge">Nuevo</div>
+          <div class="pred-title" id="home-pred-titulo">Fe que Mueve Montañas</div>
+          <div class="pred-pastor" id="home-pred-pastor">Pastor Juan • Domingo</div>
+        </div>
+        <div class="pred-play">▶️</div>
+      </div>
+      <div style="height:8px"></div>
+    </div>
+  </div>
+
+  <!-- ════════════════════ EVENTOS ════════════════════ -->
+  <div class="screen" id="screen-eventos">
+    <div class="page-header">
+      <div class="page-title">📅 Eventos</div>
+      <div class="page-sub">Calendario de actividades</div>
+    </div>
+    <div class="screen-inner">
+      <div style="height:12px"></div>
+      <div id="eventos-container">
+        <div class="loading-dots"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════ ORACIÓN ════════════════════ -->
+  <div class="screen" id="screen-oracion">
+    <div class="page-header">
+      <div class="page-title">🙏 Peticiones de Oración</div>
+      <div class="page-sub">Oremos juntos en comunidad</div>
+    </div>
+    <div class="screen-inner">
+      <div class="oracion-form">
+        <div class="oracion-form-title">Nueva Petición</div>
+        <div class="oracion-form-sub">Tu petición será tratada con amor y confidencialidad</div>
+        <div class="inp-wrap">
+          <label class="inp-label">Tu nombre (opcional)</label>
+          <input class="inp" id="oracion-nombre" placeholder="Nombre o déjalo en blanco"/>
+        </div>
+        <div class="inp-wrap">
+          <label class="inp-label">Tu petición *</label>
+          <textarea class="inp" id="oracion-texto" placeholder="Escribe aquí tu petición de oración..." rows="4"></textarea>
+        </div>
+        <div class="check-row">
+          <input type="checkbox" id="oracion-anonimo"/>
+          <label for="oracion-anonimo">Publicar como anónimo</label>
+        </div>
+        <div class="auth-err" id="oracion-error"></div>
+        <button class="btn-submit" id="btn-peticion" onclick="window._enviarPeticion()">
+          🙏 Enviar Petición
+        </button>
+      </div>
+      <div class="section-title">🤝 Orando juntos</div>
+      <div id="peticiones-container">
+        <div class="loading-dots"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════ CHAT ════════════════════ -->
+  <div class="screen" id="screen-chat">
+    <!-- Ventana de chat (overlay sobre la lista) -->
+    <div id="chat-window">
+      <div class="chat-win-header">
+        <button class="chat-back" onclick="window._cerrarChat()">←</button>
+        <div class="chat-win-avatar" id="chat-avatar">🕊️</div>
+        <div>
+          <div class="chat-win-name" id="chat-name">Canal</div>
+          <div class="chat-win-status">En línea</div>
+        </div>
+      </div>
+      <div class="chat-messages" id="chat-msgs"></div>
+      <div class="chat-input-bar">
+        <input
+          class="chat-input"
+          id="chat-inp"
+          placeholder="Escribe un mensaje..."
+          onkeydown="if(event.key==='Enter') window._enviarMensaje()"/>
+        <button class="btn-send" onclick="window._enviarMensaje()">➤</button>
+      </div>
+    </div>
+
+    <div class="page-header">
+      <div class="page-title">💬 Canales de Chat</div>
+      <div class="page-sub">Conecta con la comunidad</div>
+    </div>
+    <div class="screen-inner">
+      <div id="chats-list"></div>
+    </div>
+  </div>
+
+  <!-- ════════════════════ PREDICACIONES ════════════════════ -->
+  <div class="screen" id="screen-predicaciones">
+    <div class="page-header">
+      <div class="page-title">🎧 Predicaciones</div>
+      <div class="page-sub">Sermones y mensajes</div>
+    </div>
+    <div class="screen-inner">
+      <div style="height:10px"></div>
+      <div id="pred-container">
+        <div class="loading-dots"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════ DIEZMOS ════════════════════ -->
+  <div class="screen" id="screen-diezmos">
+    <div class="page-header">
+      <div class="page-title">💰 Diezmos y Ofrendas</div>
+      <div class="page-sub">Dando con alegría al Señor</div>
+    </div>
+    <div class="screen-inner">
+      <div class="diezmo-banner">
+        <div class="diezmo-icon">🙌</div>
+        <div class="diezmo-title">Honra al Señor</div>
+        <div class="diezmo-verse">
+          "Traed todos los diezmos al alfolí... y probadme ahora en esto,
+          dice Jehová de los ejércitos." — Malaquías 3:10
+        </div>
+      </div>
+
+      <div class="section-title">Métodos de Pago</div>
+      <button class="diezmo-option" onclick="window._mostrarToast('🏦 Banco Popular · Cta: 123-456789-0')">
+        <div class="diezmo-opt-icon" style="background:#E3F2FD">🏦</div>
+        <div><div class="diezmo-opt-title">Transferencia Bancaria</div><div class="diezmo-opt-sub">Banco Popular · Cta: 123-456789-0</div></div>
+        <span style="font-size:20px;color:var(--gray)">›</span>
+      </button>
+      <button class="diezmo-option" onclick="window._mostrarToast('📱 Zelle / WhatsApp: +1 809 000 0000')">
+        <div class="diezmo-opt-icon" style="background:#E8F5E9">📱</div>
+        <div><div class="diezmo-opt-title">Pago Móvil / Zelle</div><div class="diezmo-opt-sub">WhatsApp: +1 809 000 0000</div></div>
+        <span style="font-size:20px;color:var(--gray)">›</span>
+      </button>
+      <button class="diezmo-option" onclick="window._mostrarToast('🏛️ La caja está disponible en todos los cultos')">
+        <div class="diezmo-opt-icon" style="background:#FFF8E1">🏛️</div>
+        <div><div class="diezmo-opt-title">En el Templo</div><div class="diezmo-opt-sub">Caja disponible durante los cultos</div></div>
+        <span style="font-size:20px;color:var(--gray)">›</span>
+      </button>
+
+      <div class="diezmo-form">
+        <div style="font-size:14px;font-weight:800;color:var(--dark);margin-bottom:10px">📝 Registrar mi ofrenda</div>
+        <input class="inp" id="diezmo-monto" type="number" placeholder="Monto en RD$" style="margin-bottom:8px"/>
+        <select class="inp" id="diezmo-tipo" style="margin-bottom:10px">
+          <option>Diezmo</option><option>Ofrenda</option>
+          <option>Primicias</option><option>Misiones</option>
+        </select>
+        <button class="btn-submit" onclick="window._registrarDiezmo()">
+          🙌 Registrar Ofrenda
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════ BIBLIOTECA ════════════════════ -->
+  <div class="screen" id="screen-biblioteca">
+    <div class="page-header">
+      <div class="page-title">📚 Biblioteca</div>
+      <div class="page-sub">Libros y estudios bíblicos</div>
+    </div>
+    <div class="screen-inner">
+      <div style="height:12px"></div>
+      <div class="bib-cats">
+        <button class="bib-cat active" onclick="window._filtrarBib('',this)">Todos</button>
+        <button class="bib-cat" onclick="window._filtrarBib('estudio',this)">📖 Estudios</button>
+        <button class="bib-cat" onclick="window._filtrarBib('libro',this)">📕 Libros</button>
+        <button class="bib-cat" onclick="window._filtrarBib('devocional',this)">🌅 Devocionales</button>
+      </div>
+      <div style="height:14px"></div>
+      <!-- Libros estáticos — se pueden conectar a Firestore en el futuro -->
+      <div class="libro-card">
+        <div class="libro-cover" style="background:linear-gradient(135deg,#1565C0,#42A5F5)">📖</div>
+        <div class="libro-info">
+          <div class="libro-cat-badge">Estudio</div>
+          <div class="libro-title">El Propósito de Todo</div>
+          <div class="libro-author">Rick Warren · 320 págs</div>
+          <div class="libro-actions">
+            <button class="btn-libro btn-leer" onclick="window._mostrarToast('📖 Abriendo libro...')">Leer</button>
+            <button class="btn-libro btn-dl"   onclick="window._mostrarToast('⬇ Descargando PDF...')">⬇ PDF</button>
+          </div>
+        </div>
+      </div>
+      <div class="libro-card">
+        <div class="libro-cover" style="background:linear-gradient(135deg,#F9A825,#FF8F00)">🌅</div>
+        <div class="libro-info">
+          <div class="libro-cat-badge">Devocional</div>
+          <div class="libro-title">Manantiales en el Desierto</div>
+          <div class="libro-author">Lettie Cowman · 365 págs</div>
+          <div class="libro-actions">
+            <button class="btn-libro btn-leer" onclick="window._mostrarToast('📖 Abriendo libro...')">Leer</button>
+            <button class="btn-libro btn-dl"   onclick="window._mostrarToast('⬇ Descargando...')">⬇ PDF</button>
+          </div>
+        </div>
+      </div>
+      <div class="libro-card">
+        <div class="libro-cover" style="background:linear-gradient(135deg,#2E7D32,#66BB6A)">✝️</div>
+        <div class="libro-info">
+          <div class="libro-cat-badge">Teología</div>
+          <div class="libro-title">La Fe Cristiana Explicada</div>
+          <div class="libro-author">C.S. Lewis · 256 págs</div>
+          <div class="libro-actions">
+            <button class="btn-libro btn-leer" onclick="window._mostrarToast('📖 Abriendo libro...')">Leer</button>
+            <button class="btn-libro btn-dl"   onclick="window._mostrarToast('⬇ Descargando...')">⬇ PDF</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════ UBICACIÓN ════════════════════ -->
+  <div class="screen" id="screen-ubicacion">
+    <div class="page-header">
+      <div class="page-title">📍 Ubicación</div>
+      <div class="page-sub">Cómo llegar a la iglesia</div>
+    </div>
+    <div class="screen-inner">
+      <div class="map-placeholder">
+        <div class="map-img" onclick="window.open('https://maps.google.com/?q=Santo+Domingo+RD','_blank')">
+          <div class="map-grid"></div>
+          <div class="map-pin">📍</div>
+          <div class="map-label">Toca para abrir en Google Maps</div>
+        </div>
+      </div>
+      <div class="location-card">
+        <div class="location-item">
+          <div class="location-ico">🏛️</div>
+          <div class="location-info">
+            <div class="location-label">Dirección</div>
+            <div class="location-value">Calle Principal #123, Santo Domingo, RD</div>
+          </div>
+        </div>
+        <div class="location-item">
+          <div class="location-ico">📞</div>
+          <div class="location-info">
+            <div class="location-label">Teléfono</div>
+            <div class="location-value">+1 (809) 000-0000</div>
+          </div>
+        </div>
+        <div class="location-item">
+          <div class="location-ico">📧</div>
+          <div class="location-info">
+            <div class="location-label">Email</div>
+            <div class="location-value">d0a100milla@gmail.com</div>
+          </div>
+        </div>
+        <div class="location-item">
+          <div class="location-ico">🕙</div>
+          <div class="location-info">
+            <div class="location-label">Horarios de Cultos</div>
+            <div class="location-value">Domingo 10:00 AM · Miércoles 7:30 PM · Viernes 7:00 PM</div>
+          </div>
+        </div>
+      </div>
+      <button class="btn-maps" onclick="window.open('https://maps.google.com/?q=Santo+Domingo+RD','_blank')">
+        🗺️ Abrir en Google Maps
+      </button>
+    </div>
+  </div>
+
+  <!-- ════════════════════ PERFIL ════════════════════ -->
+  <div class="screen" id="screen-perfil">
+    <div class="profile-header">
+      <div class="profile-avatar" id="profile-av">🕊️</div>
+      <div class="profile-name" id="profile-name">Miembro</div>
+      <div class="profile-role" id="profile-role">👤 Miembro</div>
+    </div>
+    <div class="screen-inner">
+      <div style="height:16px"></div>
+      <button class="menu-item" onclick="window._irA('eventos')">
+        <div class="menu-icon" style="background:#E3F2FD">📅</div>
+        <div class="menu-text"><div class="menu-title">Eventos</div><div class="menu-sub">Calendario de actividades</div></div>
+        <span class="menu-arrow">›</span>
+      </button>
+      <button class="menu-item" onclick="window._irA('predicaciones')">
+        <div class="menu-icon" style="background:#E8F5E9">🎧</div>
+        <div class="menu-text"><div class="menu-title">Predicaciones</div><div class="menu-sub">Sermones y mensajes</div></div>
+        <span class="menu-arrow">›</span>
+      </button>
+      <button class="menu-item" onclick="window._irA('diezmos')">
+        <div class="menu-icon" style="background:#FFF8E1">🙌</div>
+        <div class="menu-text"><div class="menu-title">Diezmos y Ofrendas</div><div class="menu-sub">Métodos de pago y registro</div></div>
+        <span class="menu-arrow">›</span>
+      </button>
+      <button class="menu-item" onclick="window._irA('biblioteca')">
+        <div class="menu-icon" style="background:#E0F7FA">📚</div>
+        <div class="menu-text"><div class="menu-title">Biblioteca</div><div class="menu-sub">Libros y estudios bíblicos</div></div>
+        <span class="menu-arrow">›</span>
+      </button>
+      <button class="menu-item" onclick="window._irA('ubicacion')">
+        <div class="menu-icon" style="background:#F3E5F5">📍</div>
+        <div class="menu-text"><div class="menu-title">Ubicación</div><div class="menu-sub">Cómo llegar a la iglesia</div></div>
+        <span class="menu-arrow">›</span>
+      </button>
+      <!-- Botón de reportes — solo para líderes y admins -->
+      <button class="menu-item" id="btn-menu-reportes" onclick="window._irA('reportes')" style="display:none">
+        <div class="menu-icon" style="background:#E8EAF6">📋</div>
+        <div class="menu-text"><div class="menu-title">Reportes Semanales</div><div class="menu-sub">Enviar informe de ministerio</div></div>
+        <span class="menu-arrow">›</span>
+      </button>
+      <!-- Panel admin — solo para sub-admin -->
+      <button class="menu-item" id="btn-menu-subadmin" onclick="window._irA('admin-sub')" style="display:none">
+        <div class="menu-icon" style="background:#FCE4EC">🛡️</div>
+        <div class="menu-text"><div class="menu-title">Panel Sub Admin</div><div class="menu-sub">Oraciones y reportes</div></div>
+        <span class="menu-arrow">›</span>
+      </button>
+      <!-- Panel admin supremo — solo para admin supremo -->
+      <button class="menu-item" id="btn-menu-admin" onclick="window._irA('admin-supremo')" style="display:none">
+        <div class="menu-icon" style="background:#FCE4EC">👑</div>
+        <div class="menu-text"><div class="menu-title">Panel Administrador</div><div class="menu-sub">Control total de la iglesia</div></div>
+        <span class="menu-arrow">›</span>
+      </button>
+      <button class="btn-logout" onclick="window._cerrarSesion()">Cerrar Sesión</button>
+    </div>
+  </div>
+
+  <!-- ════════════════════ REPORTES (LÍDERES) ════════════════════ -->
+  <div class="screen" id="screen-reportes">
+    <div class="page-header">
+      <div class="page-title">📋 Reportes Semanales</div>
+      <div class="page-sub">Informe de tu ministerio</div>
+    </div>
+    <div class="screen-inner">
+      <div id="reporte-form-container"></div>
+      <div class="section-title">Mis reportes anteriores</div>
+      <div id="mis-reportes-container">
+        <div class="loading-dots"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════ PANEL ADMIN SUPREMO ════════════════════ -->
+  <div class="screen" id="screen-admin-supremo">
+    <div class="page-header">
+      <div class="page-title">👑 Admin Supremo</div>
+      <div class="page-sub">Control total de la iglesia</div>
+    </div>
+    <div class="screen-inner">
+      <!-- Estadísticas -->
+      <div class="admin-stat-grid">
+        <div class="admin-stat"><div class="admin-stat-num" id="stat-miembros"     style="color:var(--blue)">—</div><div class="admin-stat-lbl">Miembros</div></div>
+        <div class="admin-stat"><div class="admin-stat-num" id="stat-peticiones"   style="color:#F9A825">—</div><div class="admin-stat-lbl">Peticiones</div></div>
+        <div class="admin-stat"><div class="admin-stat-num" id="stat-eventos"      style="color:var(--green2)">—</div><div class="admin-stat-lbl">Eventos</div></div>
+        <div class="admin-stat"><div class="admin-stat-num" id="stat-predicaciones"style="color:#9C27B0">—</div><div class="admin-stat-lbl">Predicaciones</div></div>
+        <div class="admin-stat"><div class="admin-stat-num" id="stat-reportes"     style="color:var(--gold)">—</div><div class="admin-stat-lbl">Reportes</div></div>
+      </div>
+
+      <!-- Publicar anuncio -->
+      <div class="admin-form">
+        <div class="admin-form-title">📢 Publicar Anuncio</div>
+        <input class="inp" id="admin-a-titulo" placeholder="Título del anuncio *"/>
+        <input class="inp" id="admin-a-desc"   placeholder="Descripción breve"/>
+        <input class="inp" id="admin-a-fecha"  placeholder="Fecha (ej: 15-17 de Agosto)"/>
+        <input class="inp" id="admin-a-icono"  placeholder="Emoji del icono (ej: 📣)"/>
+        <div class="auth-err" id="admin-a-error"></div>
+        <button class="admin-form-btn" id="btn-pub-anuncio" onclick="window._publicarAnuncio()">📢 Publicar Anuncio</button>
+      </div>
+
+      <!-- Crear evento -->
+      <div class="admin-form">
+        <div class="admin-form-title">📅 Crear Evento</div>
+        <input class="inp" id="admin-ev-nombre" placeholder="Nombre del evento *"/>
+        <div class="admin-form-row">
+          <input class="inp" id="admin-ev-fecha" type="date"/>
+          <input class="inp" id="admin-ev-hora"  type="time"/>
+        </div>
+        <input class="inp" id="admin-ev-lugar" placeholder="Lugar"/>
+        <input class="inp" id="admin-ev-tipo"  placeholder="Tipo (ej: 🙏 Culto Dominical)"/>
+        <input class="inp" id="admin-ev-desc"  placeholder="Descripción (opcional)"/>
+        <div class="auth-err" id="admin-ev-error"></div>
+        <button class="admin-form-btn" id="btn-crear-evento" onclick="window._crearEvento()">📅 Crear Evento</button>
+      </div>
+
+      <!-- Subir predicación -->
+      <div class="admin-form">
+        <div class="admin-form-title">🎧 Subir Predicación</div>
+        <input class="inp" id="admin-p-titulo" placeholder="Título del sermón *"/>
+        <input class="inp" id="admin-p-pastor" placeholder="Pastor o predicador *"/>
+        <input class="inp" id="admin-p-url"    placeholder="Enlace YouTube / Vimeo / Drive"/>
+        <input class="inp" id="admin-p-cat"    placeholder="Categoría (ej: Domingo, Jóvenes)"/>
+        <input class="inp" id="admin-p-dur"    placeholder="Duración (ej: 45:32)"/>
+        <textarea class="inp" id="admin-p-desc" placeholder="Descripción (opcional)" rows="2"></textarea>
+        <div class="auth-err" id="admin-p-error"></div>
+        <button class="admin-form-btn" id="btn-pub-pred" onclick="window._publicarPredicacion()">🎧 Publicar Predicación</button>
+      </div>
+
+      <!-- Gestionar miembros -->
+      <div class="section-title">
+        👥 Miembros
+        <span class="see-all" onclick="window._cargarListaMiembros()">Cargar lista</span>
+      </div>
+      <div id="miembros-container">
+        <p style="color:var(--gray);font-size:13px;padding:0 16px">Toca "Cargar lista" para ver los miembros</p>
+      </div>
+
+      <!-- Todos los reportes -->
+      <div class="section-title">📋 Reportes de Líderes</div>
+      <div id="todos-reportes-container">
+        <div class="loading-dots"><span></span><span></span><span></span></div>
+      </div>
+
+      <button class="btn-logout" style="border-color:var(--blue);color:var(--blue)" onclick="window._irA('home')">
+        ← Volver al Inicio
+      </button>
+    </div>
+  </div>
+
+  <!-- ════════════════════ PANEL SUB ADMIN ════════════════════ -->
+  <div class="screen" id="screen-admin-sub">
+    <div class="page-header">
+      <div class="page-title">🛡️ Sub Administrador</div>
+      <div class="page-sub">Panel de gestión básica</div>
+    </div>
+    <div class="screen-inner">
+      <!-- Publicar anuncio básico -->
+      <div class="admin-form">
+        <div class="admin-form-title">📢 Publicar Anuncio</div>
+        <input class="inp" id="sub-a-titulo" placeholder="Título del anuncio *"/>
+        <input class="inp" id="sub-a-desc"   placeholder="Descripción"/>
+        <div class="auth-err" id="sub-a-error"></div>
+        <button class="admin-form-btn" onclick="window._publicarAnuncioSubAdmin()">📢 Publicar</button>
+      </div>
+
+      <!-- Peticiones recientes -->
+      <div class="section-title">🙏 Peticiones de Oración</div>
+      <div id="sub-peticiones-container">
+        <div class="loading-dots"><span></span><span></span><span></span></div>
+      </div>
+
+      <!-- Reportes de líderes -->
+      <div class="section-title">📋 Reportes Recientes</div>
+      <div id="sub-reportes-container">
+        <div class="loading-dots"><span></span><span></span><span></span></div>
+      </div>
+
+      <button class="btn-logout" style="border-color:var(--blue);color:var(--blue)" onclick="window._irA('home')">
+        ← Volver al Inicio
+      </button>
+    </div>
+  </div>
+
+  <!-- ════════════════════ NAV INFERIOR ════════════════════ -->
+  <nav class="bottom-nav" id="bottom-nav">
+    <div class="nav-items">
+      <button class="nav-item" onclick="window._irA('home')"          data-screen="home">       <div class="nav-icon">🏠</div><div class="nav-label">Inicio</div>  <div class="nav-dot"></div></button>
+      <button class="nav-item" onclick="window._irA('eventos')"       data-screen="eventos">    <div class="nav-icon">📅</div><div class="nav-label">Eventos</div>  <div class="nav-dot"></div></button>
+      <button class="nav-item" onclick="window._irA('oracion')"       data-screen="oracion">    <div class="nav-icon">🙏</div><div class="nav-label">Oración</div>  <div class="nav-dot"></div></button>
+      <button class="nav-item" onclick="window._irA('chat')"          data-screen="chat">       <div class="nav-icon">💬</div><div class="nav-label">Chat</div>     <div class="nav-dot"></div></button>
+      <button class="nav-item" onclick="window._irA('perfil')"        data-screen="perfil">     <div class="nav-icon">👤</div><div class="nav-label">Perfil</div>   <div class="nav-dot"></div></button>
+    </div>
+  </nav>
+
+  <!-- ════════════════════ PANEL DE NOTIFICACIONES ════════════════════ -->
+  <div class="notif-overlay" id="notif-overlay" onclick="window._cerrarNotif()"></div>
+  <div id="notif-panel">
+    <div class="notif-header">
+      <div class="notif-title">🔔 Notificaciones</div>
+      <button class="notif-close" onclick="window._cerrarNotif()">✕</button>
+    </div>
+    <div class="notif-list">
+      <div class="notif-item unread">
+        <div class="notif-ico" style="background:#E3F2FD">📅</div>
+        <div>
+          <div class="notif-ntitle">Culto Dominical mañana</div>
+          <div class="notif-ntext">Recuerda el culto a las 10:00 AM. ¡Te esperamos!</div>
+          <div class="notif-ntime">Hace 1 hora</div>
+        </div>
+      </div>
+      <div class="notif-item unread">
+        <div class="notif-ico" style="background:#F3E5F5">🙏</div>
+        <div>
+          <div class="notif-ntitle">Nueva petición de oración</div>
+          <div class="notif-ntext">Un hermano/a necesita tu oración hoy</div>
+          <div class="notif-ntime">Hace 3 horas</div>
+        </div>
+      </div>
+      <div class="notif-item">
+        <div class="notif-ico" style="background:#E8F5E9">🕊️</div>
+        <div>
+          <div class="notif-ntitle">Bienvenido a Mi Iglesia App</div>
+          <div class="notif-ntext">Estás conectado con tu comunidad de fe</div>
+          <div class="notif-ntime">Hoy</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast y Loader (se generan dinámicamente desde ui.js) -->
+  <div id="toast" class="toast toast--info"></div>
+
+</div><!-- /app -->
+
+<!-- ═══════════════════════════════════════════════════════════
+     MÓDULO PRINCIPAL
+     Importa y conecta todos los módulos JS de la app.
+     Los módulos usan ES Modules nativos del navegador.
+═══════════════════════════════════════════════════════════ -->
+<script type="module">
+  // ── Importar módulos ──────────────────────────────────────
+  import { escucharCambiosDeAuth, loginConEmail, loginConGoogle, loginConFacebook, loginConApple,
+           registrarConEmail, cerrarSesion, esAdminSupremo, esSubAdmin, esLider,
+           usuarioActual, rolActual } from './auth.js';
+
+  import { irA, mostrarToast, mostrarVersiculoDelDia, mostrarLoader, ocultarLoader } from './ui.js';
+
+  import { iniciarEscuchaPeticiones, detenerEscuchaPeticiones, enviarPeticion }    from './oracion.js';
+  import { iniciarEscuchaEventos, detenerEscuchaEventos }                          from './eventos.js';
+  import { iniciarPantallaReportes, enviarReporteSemanal }                         from './reportes.js';
+  import { iniciarPanelAdminSupremo, publicarAnuncio, crearEvento,
+           publicarPredicacion, cargarListaMiembros }                              from './admin-supremo.js';
+  import { iniciarPanelSubAdmin, publicarAnuncioSubAdmin }                         from './admin-sub.js';
+  import { cargarPredicaciones }                                                   from './predicaciones.js';
+
+  // ── Chat (módulo inline simplificado) ─────────────────────
+  import { collection, addDoc, onSnapshot, query,
+           orderBy, limit, serverTimestamp }    from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+  import { db, COLECCIONES }                   from './firebase.js';
+
+  // ── Estado del chat ───────────────────────────────────────
+  let _canalActivo      = null;
+  let _cancelarEscuchaChat = null;
+
+  // Canales de chat disponibles
+  const CANALES_CHAT = [
+    { id: 'general',   nombre: 'General',          av: '🕊️', desc: 'Canal general', color: 'linear-gradient(135deg,var(--blue),var(--blue3))' },
+    { id: 'jovenes',   nombre: 'Jóvenes',           av: '✨', desc: 'Ministerio Juvenil', color: 'linear-gradient(135deg,#F9A825,#FF8F00)' },
+    { id: 'oracion-c', nombre: 'Cadena de Oración', av: '🙏', desc: 'Oremos juntos en tiempo real', color: 'linear-gradient(135deg,#2E7D32,#4CAF50)' },
+    { id: 'lideres',   nombre: 'Líderes',           av: '🛡️', desc: 'Solo líderes y pastores', color: 'linear-gradient(135deg,#7B1FA2,#CE93D8)', soloLideres: true },
+  ];
+
+  function _renderizarListaChats() {
+    const cont = document.getElementById('chats-list');
+    if (!cont) return;
+    const rol = rolActual;
+    const visibles = CANALES_CHAT.filter(c => !c.soloLideres || esLider());
+    cont.innerHTML = visibles.map(c => `
+      <button class="chat-item" onclick="window._abrirChat('${c.id}','${c.nombre}','${c.av}')">
+        <div class="chat-avatar" style="background:${c.color}">${c.av}<div class="chat-online"></div></div>
+        <div class="chat-info">
+          <div class="chat-name">${c.nombre}</div>
+          <div class="chat-preview">${c.desc}</div>
+        </div>
+        <div class="chat-meta"><div class="chat-time">Canal</div></div>
+      </button>
+      <div class="chat-divider"></div>`).join('');
+  }
+
+  function _abrirChatLocal(canalId, nombre, av) {
+    _canalActivo = canalId;
+    document.getElementById('chat-name').textContent   = nombre;
+    document.getElementById('chat-avatar').textContent = av;
+    document.getElementById('chat-window').classList.add('open');
+    setTimeout(() => document.getElementById('chat-inp')?.focus(), 300);
+
+    const msgs = document.getElementById('chat-msgs');
+    msgs.innerHTML = '<div class="loading-dots"><span></span><span></span><span></span></div>';
+
+    if (_cancelarEscuchaChat) { _cancelarEscuchaChat(); _cancelarEscuchaChat = null; }
+
+    const q = query(
+      collection(db, COLECCIONES.CHATS, canalId, 'mensajes'),
+      orderBy('fecha', 'asc'), limit(60),
+    );
+
+    _cancelarEscuchaChat = onSnapshot(q, snap => {
+      if (snap.empty) {
+        msgs.innerHTML = '<div style="text-align:center;padding:24px;color:var(--gray);font-size:13px">🕊️ Sé el primero en escribir</div>';
+        return;
+      }
+      const miUid = usuarioActual?.uid;
+      msgs.innerHTML = snap.docs.map(d => {
+        const m = d.data();
+        const esMio = m.uid === miUid;
+        const hora  = m.fecha?.toDate?.()?.toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' }) || '';
+        return `<div class="msg ${esMio ? 'sent' : ''}">
+          ${!esMio ? `<div style="font-size:20px;align-self:flex-end">${m.av || '👤'}</div>` : ''}
+          <div>
+            ${!esMio ? `<div class="msg-name">${m.nombre || 'Anónimo'}</div>` : ''}
+            <div class="msg-bubble">${m.texto}</div>
+            <div class="msg-time">${hora}</div>
+          </div>
+        </div>`;
+      }).join('');
+      msgs.scrollTop = msgs.scrollHeight;
+    });
+  }
+
+  async function _enviarMensajeLocal() {
+    if (!usuarioActual) { mostrarToast('⚠️ Inicia sesión para chatear', 'aviso'); return; }
+    if (!_canalActivo) return;
+    const inp  = document.getElementById('chat-inp');
+    const texto = inp?.value.trim();
+    if (!texto) return;
+    inp.value = '';
+    const avMap = { admin_supremo: '👑', sub_admin: '🛡️', lider: '⭐', miembro: '🕊️' };
+    try {
+      await addDoc(collection(db, COLECCIONES.CHATS, _canalActivo, 'mensajes'), {
+        texto,
+        uid:    usuarioActual.uid,
+        nombre: usuarioActual.displayName || usuarioActual.email.split('@')[0],
+        av:     avMap[rolActual] || '🕊️',
+        fecha:  serverTimestamp(),
+      });
+    } catch (e) {
+      mostrarToast('❌ Error al enviar', 'error');
+      if (inp) inp.value = texto;
+    }
+  }
+
+  function _cerrarChatLocal() {
+    document.getElementById('chat-window').classList.remove('open');
+    if (_cancelarEscuchaChat) { _cancelarEscuchaChat(); _cancelarEscuchaChat = null; }
+    _canalActivo = null;
+  }
+
+  // ── Registrar diezmo ──────────────────────────────────────
+  async function _registrarDiezmoLocal() {
+    if (!usuarioActual) { mostrarToast('⚠️ Inicia sesión primero', 'aviso'); return; }
+    const monto = parseFloat(document.getElementById('diezmo-monto')?.value) || 0;
+    const tipo  = document.getElementById('diezmo-tipo')?.value || 'Ofrenda';
+    if (!monto || monto <= 0) { mostrarToast('⚠️ Ingresa un monto válido', 'aviso'); return; }
+    try {
+      await addDoc(collection(db, COLECCIONES.DIEZMOS), {
+        uid: usuarioActual.uid, nombre: usuarioActual.displayName,
+        monto, tipo, fecha: serverTimestamp(),
+      });
+      document.getElementById('diezmo-monto').value = '';
+      mostrarToast('🙌 ¡Gracias por tu ' + tipo.toLowerCase() + '! Dios multiplica', 'exito');
+    } catch (e) {
+      mostrarToast('❌ Error al registrar', 'error');
+    }
+  }
+
+  // ── Actualizar UI según rol ───────────────────────────────
+  function _actualizarMenusPorRol() {
+    const mostrar = (id, visible) => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = visible ? '' : 'none';
+    };
+    mostrar('btn-menu-reportes',   esLider());
+    mostrar('btn-menu-subadmin',   esSubAdmin() && !esAdminSupremo());
+    mostrar('btn-menu-admin',      esAdminSupremo());
+  }
+
+  // ── Observer principal de autenticación ───────────────────
+  escucharCambiosDeAuth((user, rol) => {
+    // Ocultar splash
+    setTimeout(() => {
+      const sp = document.getElementById('splash');
+      if (sp) { sp.style.opacity = '0'; setTimeout(() => { try { sp.remove(); } catch (e) {} }, 500); }
+    }, 2000);
+
+    if (user) {
+      // Actualizar perfil en la UI
+      const nombre = user.displayName || user.email.split('@')[0];
+      const rolLabels = { admin_supremo: '👑 Admin Supremo', sub_admin: '🛡️ Sub Admin', lider: '⭐ Líder', miembro: '👤 Miembro' };
+      const avs       = { admin_supremo: '👑', sub_admin: '🛡️', lider: '⭐', miembro: '🕊️' };
+      document.getElementById('profile-name').textContent  = nombre;
+      document.getElementById('profile-role').textContent  = rolLabels[rol] || '👤 Miembro';
+      document.getElementById('profile-av').textContent    = avs[rol]       || '🕊️';
+      document.getElementById('hdr-name').textContent      = nombre.split(' ')[0];
+
+      _actualizarMenusPorRol();
+      mostrarVersiculoDelDia();
+
+      // Ir a home y cargar datos
+      irA('home');
+      iniciarEscuchaEventos();
+      iniciarEscuchaPeticiones();
+
+    } else {
+      // Sin sesión — ir a login
+      detenerEscuchaPeticiones();
+      detenerEscuchaEventos();
+      irA('login');
+    }
+  });
+
+  // ── Navegación entre pantallas ────────────────────────────
+  function _irALocal(pantalla) {
+    // Cargar datos según la pantalla
+    if (pantalla === 'predicaciones') cargarPredicaciones();
+    if (pantalla === 'chat')          _renderizarListaChats();
+    if (pantalla === 'reportes')      iniciarPantallaReportes();
+    if (pantalla === 'admin-supremo') iniciarPanelAdminSupremo();
+    if (pantalla === 'admin-sub')     iniciarPanelSubAdmin();
+    mostrarVersiculoDelDia();
+    irA(pantalla);
+  }
+
+  // ── Teclado ───────────────────────────────────────────────
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      const pantalla = document.querySelector('.screen.active')?.id;
+      if (pantalla === 'screen-login')    window._doLogin();
+      if (pantalla === 'screen-register') window._doRegister();
+    }
+    if (e.key === 'Escape') {
+      window._cerrarNotif();
+      if (_canalActivo) _cerrarChatLocal();
+    }
+  });
+
+  // ── Exponer funciones al HTML (onclick en elementos del DOM) ─
+  window._irA                 = _irALocal;
+  window._mostrarToast        = mostrarToast;
+
+  // Auth
+  window._doLogin             = () => loginConEmail(
+    document.getElementById('login-email')?.value,
+    document.getElementById('login-pass')?.value,
+    document.getElementById('login-err'),
+  );
+  window._doRegister          = () => registrarConEmail(
+    document.getElementById('reg-nombre')?.value,
+    document.getElementById('reg-email')?.value,
+    document.getElementById('reg-pass')?.value,
+    document.getElementById('reg-pass2')?.value,
+    document.getElementById('reg-err'),
+  );
+  window._cerrarSesion        = cerrarSesion;
+  window._loginGoogle         = loginConGoogle;
+  window._loginFacebook       = loginConFacebook;
+  window._loginApple          = loginConApple;
+
+  // Notificaciones
+  window._abrirNotif  = () => { document.getElementById('notif-panel').classList.add('open'); document.getElementById('notif-overlay').classList.add('show'); };
+  window._cerrarNotif = () => { document.getElementById('notif-panel').classList.remove('open'); document.getElementById('notif-overlay').classList.remove('show'); };
+
+  // Oración
+  window._enviarPeticion      = enviarPeticion;
+
+  // Chat
+  window._abrirChat           = _abrirChatLocal;
+  window._cerrarChat          = _cerrarChatLocal;
+  window._enviarMensaje       = _enviarMensajeLocal;
+
+  // Diezmos
+  window._registrarDiezmo     = _registrarDiezmoLocal;
+
+  // Biblioteca (filtro UI)
+  window._filtrarBib          = (cat, btn) => {
+    document.querySelectorAll('.bib-cat').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    mostrarToast(cat ? '📚 Filtrando: ' + cat : 'Mostrando todos los recursos', 'info');
+  };
+
+  // Admin Supremo
+  window._publicarAnuncio      = publicarAnuncio;
+  window._crearEvento          = crearEvento;
+  window._publicarPredicacion  = publicarPredicacion;
+  window._cargarListaMiembros  = cargarListaMiembros;
+
+  // Sub Admin
+  window._publicarAnuncioSubAdmin = publicarAnuncioSubAdmin;
+
+  // Reportes
+  window._enviarReporte        = enviarReporteSemanal;
+
+  // Inicializar versículo
+  mostrarVersiculoDelDia();
+</script>
+
+</body>
+</html>
